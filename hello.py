@@ -1,30 +1,38 @@
-menu = {"pizza": 3.00,
-        "nachos": 4.50,
-        "popcorn": 6.00,
-        "fries": 2.50,
-        "chips": 1.00,
-        "pretzel": 3.50,
-        "soda": 3.00,
-        "lemonade": 4.25}
-cart = []
-total = 0
+import random
 
-print("--------- MENU ---------")
-for key, value in menu.items():
-    print(f"{key:10}: £{value:.2f}")
-print("------------------------")
+lowest_num = 1
+highest_num = 100
+answer = random.randint(lowest_num, highest_num)
+guesses = 0
+is_running = True
 
-while True:
-    food = input("Select an item (q to quit): ").lower()
-    if food == "q":
-        break
-    elif menu.get(food) is not None:
-        cart.append(food)
- 
-print("------ YOUR ORDER ------")
-for food in cart:
-    total += menu.get(food) 
-    print(food, end=" ")
+print("Python Number Guessing Game")
+print(f"Select a number between {lowest_num} and {highest_num}")
 
-print()
-print(f"Total is: £{total:.2f}")
+while is_running:
+    guess = input("Enter your guess: ")
+    
+    if guess.isdigit():
+        guess = int(guess)
+        guesses += 1
+
+        if guess < lowest_num or guess > highest_num:
+            print("That number is out of range!")
+            print(f"Please select a number between {lowest_num} and {highest_num}")
+        elif guess < answer:
+            print("Too low! Try again!")
+        elif guess > answer:
+            print("Too high! Try again!") 
+        else:
+            print(f"CORRECT! The answer was {answer}")  
+            print("Good job dude")
+            print(f"Number of guesses: {guesses}")
+            is_running = False
+
+    else:
+        print("Invalid guess")
+        print(f"Please select a number between {lowest_num} and {highest_num}")
+
+
+
+
